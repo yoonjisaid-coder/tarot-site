@@ -4,5 +4,6 @@ import type {SiteContent} from './types';
 import {en} from './en';
 import {ko} from './ko';
 import {ja} from './ja';
-const PACKS:Partial<Record<Lang,SiteContent>>={en,ko,ja};
+import {es} from './es';
+const PACKS:Partial<Record<Lang,SiteContent>>={en,ko,ja,es};
 export function content(lang:Lang):SiteContent{return PACKS[lang]??en}
