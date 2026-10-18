@@ -2,6 +2,7 @@
 import {CARDS} from './es-cards';
 import {VOICE} from './es-voice';
 import type {EnginePack,CardText,Cls,TypeKey,VoiceLine} from './types';
+import {withContractions,esContract} from './contract';
 
 const lc=(s:string)=>s?s[0].toLowerCase()+s.slice(1):s;
 const cap=(s:string)=>s?s[0].toUpperCase()+s.slice(1):s;
@@ -93,7 +94,7 @@ export const es:EnginePack={
  small:{ACT:'Empieza con ligereza en lugar de dar un gran paso de golpe.',TRUTH:'En lugar de llegar a una conclusión, empieza con una frase sincera.',WARM:'Muestra una calidez sencilla y sin presión antes que un gran gesto.',TURN:'No fuerces el cambio; solo no dejes pasar las oportunidades que aparezcan.'},
  extra:['Como la misma señal aparece dos veces, esta parte es especialmente importante en esta lectura.','Toma esta carta como una comprobación de la acción que ya elegiste.'],
  hlStepLead:'Mientras buscas el amor que te conviene',
- t:{
+ t:withContractions({
   judge:w=>w,
   meaning:(label,core)=>`${label} representa ${core}.`,
   plainMeaning:(label,core)=>`${label} representa ${core}.`,
@@ -159,5 +160,5 @@ export const es:EnginePack={
   },
   healthyAnswer:(c0,c1)=>{const has=(c:{sup:boolean;f:string;obs:string})=>c.sup?`tiene espacio para ${c.f}`:`está libre de ${c.obs}`;return `El amor que te conviene ${has(c0)}. Puede ser cómodo durante mucho tiempo si además ${has(c1)}.`},
   join,
- },
+ },esContract),
 };

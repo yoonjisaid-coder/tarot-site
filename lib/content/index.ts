@@ -5,5 +5,6 @@ import {en} from './en';
 import {ko} from './ko';
 import {ja} from './ja';
 import {es} from './es';
-const PACKS:Partial<Record<Lang,SiteContent>>={en,ko,ja,es};
+import {pt} from './pt';
+const PACKS:Partial<Record<Lang,SiteContent>>={en,ko,ja,es,'pt-BR':pt};
 export function content(lang:Lang):SiteContent{return PACKS[lang]??en}
