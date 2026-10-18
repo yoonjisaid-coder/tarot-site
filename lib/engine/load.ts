@@ -6,6 +6,7 @@ import {makeReader,type Reader} from '../reading';
 const PACKS:Partial<Record<Lang,()=>Promise<EnginePack>>>={
  en:()=>import('./en').then(m=>m.en),
  ko:()=>import('./ko').then(m=>m.ko),
+ ja:()=>import('./ja').then(m=>m.ja),
 };
 const cache=new Map<Lang,Promise<Reader>>();
 export function loadReader(lang:Lang):Promise<Reader>{
