@@ -4,7 +4,7 @@
 // Verdict, card evidence, synthesis and action come from the same analysis so they point the same way.
 // The language pack (lib/engine/<lang>.ts) only turns these decisions into sentences.
 import type {Draw} from '../tarot';
-import {CORES} from '../card-cores';
+import {CLASSES} from './classes';
 import {SHAPES} from './shape';
 import type {Cls,TypeKey,Level,EnginePack,CardText,Confidence} from './types';
 
@@ -27,7 +27,7 @@ const SELFWARD:TypeKey[]=['LETGO','SELF'];
 // Upright waiting and memory cards count as supportive except Four of Cups (apathy), Five of Cups (loss) and Two of Swords (avoidance).
 const UNWANTED=[39,40,51];
 
-const clsOf=(d:Draw):Cls=>CORES[d.card.id][d.reversed?1:0][0];
+const clsOf=(d:Draw):Cls=>CLASSES[d.card.id][d.reversed?1:0];
 export function supportive(d:Draw){const c=clsOf(d);if(['ACT','WARM','BUILD','HEAL','TRUTH','TURN'].includes(c))return true;if(d.reversed)return false;return (c==='WAIT'||c==='PAST')&&!UNWANTED.includes(d.card.id)}
 export function engineSupports(id:string){return id in SHAPES}
 

@@ -4,8 +4,7 @@
 const path=require('node:path');
 const root=process.argv[2];
 if(!root)throw Error('Provide the temporary compiled module directory');
-const {koCards}=require(path.join(root,'tarot-ko.js'));
-const S=require(path.join(root,'reading-scenarios.js'));
+const {koCards,S}=require('./ko-reader.cjs')(root);
 const E=require(path.join(root,'reading-engine.js'));
 const {CORES}=require(path.join(root,'card-cores.js'));
 const fail={};const add=(k,d)=>{(fail[k]??=[]).length<3&&fail[k].push(d)};

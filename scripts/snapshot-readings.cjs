@@ -5,17 +5,17 @@
 const path=require('node:path');const fs=require('node:fs');
 const [root,mode,file]=process.argv.slice(2);
 if(!root||!['write','check'].includes(mode)||!file)throw Error('usage: <lib dir> write|check <file>');
-const {koCards}=require(path.join(root,'tarot-ko.js'));
-const S=require(path.join(root,'reading-scenarios.js'));
-const T=require(path.join(root,'timing.js'));
+const {cards}=require(path.join(root,'tarot.js'));
+const {makeReader}=require(path.join(root,'reading.js'));
+const R=makeReader(require(path.join(root,'content','ko.js')).ko,require(path.join(root,'engine','ko.js')).ko);
 let seed=97;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
 const spreads=[];for(let t=0;t<60;t++){const s=new Set();while(s.size<3)s.add(Math.floor(rnd()*78));spreads.push([...s].map(c=>[c,rnd()<.45]))}
-const ids=S.scenarioList(true).map(q=>q.id).concat(['three-card','daily','yes-no']);
+const ids=R.scenarioList().map(q=>q.id).concat(['three-card','daily','yes-no']);
 const out={};
-for(const id of ids){const q=S.getScenario(id,true);
+for(const id of ids){const q=R.getScenario(id);
  for(const [n,sp] of spreads.entries()){
-  const ds=sp.slice(0,q.count).map(([c,r])=>({card:koCards[c],reversed:r}));
-  out[`${id}#${n}`]={label:S.readingLabel(ds,q,true),summary:S.readingSummary(ds,q,true),sections:ds.map((d,i)=>S.detailedReading(d,q,i,true,ds)),timing:T.isTiming(id)?T.timingReading(ds[0],id,true):null};
+  const ds=sp.slice(0,q.count).map(([c,r])=>({card:cards[c],reversed:r}));
+  out[`${id}#${n}`]={label:R.readingLabel(ds,q),summary:R.readingSummary(ds,q),sections:ds.map((d,i)=>R.detailedReading(d,q,i,ds)),timing:R.timing(ds[0],id)};
  }}
 const json=JSON.stringify(out);
 if(mode==='write'){fs.writeFileSync(file,json);console.log(`wrote ${Object.keys(out).length} readings to ${file}`);process.exit(0)}

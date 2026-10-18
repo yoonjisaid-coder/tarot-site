@@ -86,3 +86,9 @@ html[lang=ko] h1,html[lang=ko] h2,html[lang=ko] h3{word-break:keep-all}
 @media(min-width:701px) and (max-width:900px){.whole-deck-grid:not(.oracle-grid){grid-template-columns:repeat(10,minmax(0,1fr))}}
 .page-share{position:relative;display:inline-flex;align-items:center}.page-share-btn{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:6px 14px;border:1px solid var(--gold);border-radius:999px;background:none;color:var(--gold);font-size:14px}.page-share-btn:hover,.page-share-btn:focus-visible{background:#e6c38d1f}.page-share-status{position:absolute;top:100%;right:0;white-space:nowrap;font-size:12px;color:var(--muted)}.page-share-status:empty{display:none}
 @media(max-width:700px){.page-share{margin-left:auto}.page-share-btn{min-height:36px;padding:5px 12px;font-size:13px}}
+
+/* Language selector and per-language typography. */
+.home-nav-link{display:inline-flex;align-items:center;gap:5px}
+.language-switch{color:var(--muted)}.language-select{appearance:auto;background:transparent;color:#e9d9cc;border:1px solid #604150;border-radius:999px;padding:6px 10px;min-height:40px;font:inherit;font-size:14px;max-width:190px;cursor:pointer}.language-select:focus-visible{outline:2px solid var(--gold);outline-offset:3px}.language-select option{color:#1d1019;background:#f5e9db}
+html[lang=ja] body{font-family:Arial,"Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans JP","Yu Gothic",Meiryo,sans-serif}html[lang=ja] h1,html[lang=ja] h2,html[lang=ja] h3,html[lang=ja] .serif{font-family:Georgia,"Hiragino Mincho ProN","Yu Mincho","Noto Serif JP",serif;line-break:strict}
+html[lang=de] h1,html[lang=de] h2,html[lang=de] h3,html[lang=es] h1,html[lang=pt-BR] h1{hyphens:auto;overflow-wrap:break-word}
