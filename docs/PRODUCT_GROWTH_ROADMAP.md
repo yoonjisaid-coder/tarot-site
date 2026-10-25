@@ -250,3 +250,28 @@ The confirmed product interaction is manual card choice from the full deck, and 
 - 허위 후기·인기·희소성 표현을 사용하지 않는다. 금융·건강 결과를 결정론적으로 예측하거나 전문적 판단을 대신하는 문구를 사용하지 않는다.
 - 중앙관제실 보고에는 검색 수요와 근거, 사용자 문제/의도, 진입 콘텐츠, 리딩 UX의 이탈·불편, SEO/QC 문제, 전환 및 성과, 다음 개선안을 연결한다. 관측값과 가설을 구분하고 미측정 지표는 수치를 만들지 않는다.
 - 현재 무료 MVP의 전환은 리딩 시작·완료·관련 콘텐츠 이동 등 실제 구현된 행동으로 정의한다. 유료 전환은 결제가 구현된 뒤 측정하며, 이 연동 원칙을 유료화나 인접 운세 분야의 조기 도입 근거로 사용하지 않는다.
+
+
+## Multilingual edition (verified on a local production build, 2026-10-25)
+
+Recorded facts only. Not yet pushed or deployed; production still serves the R0 branch until the owner deploys.
+
+- **Languages:** English, Korean, Japanese, Spanish (neutral international, tú), Brazilian Portuguese (você), German (du). Every language has the full journey: UI, questions, 78 card names and meanings, modal scenes, Clarity and Message decks, fortune cookie, timing text, question engine, About/Privacy, metadata.
+- **URL strategy:** English stays at the root; other languages use a path prefix: `/ko`, `/ja`, `/es`, `/pt-br`, `/de`. Unknown prefixes and paths return a 404 in the page's language.
+- **Old URLs:** `?lang=` links redirect with 301 to the language path (`?lang=ko` → `/ko/...`, `?lang=en` → root). `/en/...` redirects with 301 to the root. A shared `#result=` fragment survives the redirect. No redirect loops were found.
+- **Canonical / hreflang / noindex:** every page has a self-canonical and the correct `<html lang>`. Only English and Korean are indexable: they carry hreflang (`en`, `ko`, `x-default` = English). Japanese, Spanish, Portuguese and German are `noindex, follow` with no hreflang until a person approves each translation (`INDEXABLE` in `lib/i18n.ts`).
+- **Sitemap:** 222 URLs (111 pages × English and Korean); no unreviewed language is included. `robots.txt` allows everything and points to the sitemap.
+- **Korean regression:** the beta-approved Korean output is unchanged. All 1,680 readings in the snapshot are identical; the timing, text, quality and consistency gates pass.
+- **Text QC:** 76,080 generated reading strings per language pass the placeholder, empty-value, spacing and foreign-script checks for all six languages. Spanish and Portuguese article contractions (del/al, do/da/no/na) and German relative-clause commas are applied automatically.
+- **Browser QC (desktop 1366 px, mobile 360–375 px):**
+  - A full 3-card reading and a 1-card timing reading in six languages: 24/24 pass.
+  - Home, card library, a major card, a minor card, two reading pages, fortune cookie, About and Privacy in six languages: 115/115 page checks pass.
+  - These checked status, `lang`, canonical, noindex/hreflang policy, overflow, duplicate ids, console errors, foreign-script leaks, untranslated English, the card modal with Back, share-link reopen, and the language selector (keeps the page, keyboard reachable, labelled).
+- **Disclosures:** About and Privacy in every language say Google AdSense ads are shown, with links to Google ad settings and Google's partner-sites policy.
+
+### Open items (not done)
+
+- Human review of Japanese, Spanish, Portuguese and German copy before removing noindex.
+- An EU/UK consent banner (Google-certified CMP) is required for AdSense personalised ads before promoting the German and Spanish pages in the EEA/UK.
+- AdSense iframes log Google's own report-only CSP warnings in the browser console; they come from third-party ad code, not from the site.
+- Lint still reports the earlier rule types only (`require()` in Node scripts, setState on mount for hash/localStorage restore).
