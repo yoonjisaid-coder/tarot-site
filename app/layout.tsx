@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { headers } from "next/headers";
 import "./globals.css";
 import { SITE_URL } from "@/lib/seo";
 
@@ -15,13 +16,15 @@ export const metadata: Metadata = {
   },
 };
 
-export default function RootLayout({
+export default async function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  // Set by proxy.ts from ?lang=ko, matching how each page picks its language.
+  const lang = (await headers()).get("x-untold-lang") === "ko" ? "ko" : "en";
   return (
-    <html lang="en">
+    <html lang={lang}>
       <head>
         <meta name="google-site-verification" content="Gtf91rD5nijq9ifro96a9QrGUzet8cTvL87nmRwIXFs" />
         <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7433763910312612" crossOrigin="anonymous" />
