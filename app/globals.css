@@ -89,3 +89,4 @@ html[lang=ko] h1,html[lang=ko] h2,html[lang=ko] h3{word-break:keep-all}
 
 /* Card-list tiles are links to each card page. */
 .card-grid a.learn-card{display:block}
+.card-related{margin-top:36px;padding-top:8px;border-top:1px solid #68424f}.card-related h3{font-size:19px;margin:20px 0 6px}.card-related ul{margin:0;padding-left:18px;color:#d4c0c9}.card-related li{margin:0}.card-related li span{color:var(--muted);font-size:14px}.card-related-steps{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}.card-related-steps a{display:inline-block;min-height:44px;padding:10px 0}.card-related li a{display:inline-block;min-height:44px;padding:10px 0}
